@@ -82,6 +82,10 @@ Session 2 開場：                      Session 2 開場：
 
 **資料都在本地** — ledger 存在 `.edda/`（SQLite + 本地檔案），沒有雲端、沒有帳號。核心迴圈（記錄、檢索、注入）是確定性的、永不外呼。**可選的 LLM 增強**（session 摘要、決策萃取、模式關聯）需設 `EDDA_LLM_API_KEY` 且有每日預算上限——不設 key，edda 就是完全零 egress。
 
+**`edda ask` 找到的是當初那筆決定嗎？** 好幾份筆記都提到 SQLite，只有一筆記下了當時為什麼選它。[檢索評測](../evals/recall/)用那筆決定的 `event_id` 核對答案。同一筆決定如果同時出現在決策清單和時間軸，[計算排名時只算一次](../evals/recall/run.mjs#L79-L93)，免得把其他結果擠出前五名。
+
+[計分測試](../evals/recall/scoring.test.mjs) · [看一次實際查詢與排名範例](https://fagemx.github.io/cases/edda/#evaluation)
+
 ### 一份記憶，每個 agent 都看得到
 
 越來越多開發者在 agent 之間交替——這個任務用 Claude Code，下個任務找 Codex 要第二意見。兩邊的模型都強，壞掉的是記憶：每家工具的記憶都是自家孤島，每切換一次，就得從零重講一次專案。
