@@ -92,6 +92,10 @@ You: "We settled this. YESTERDAY."       writer, JSONB not needed)…"
 
 **Data stays local** — the ledger lives in `.edda/` (SQLite + local files), with no cloud and no accounts. The core loop (record, retrieve, inject) is deterministic and never calls out. **Optional LLM assist** for session digests, decision extraction, and pattern correlation is opt-in via `EDDA_LLM_API_KEY` and budget-capped — leave the key unset and edda runs zero-egress.
 
+**Did `edda ask` find the decision?** Several notes might mention SQLite. Only one records why you chose it. The [recall evaluation](evals/recall/) looks for that decision's `event_id`. If it appears in both the decision list and the timeline, the [ranking code](evals/recall/run.mjs#L79-L93) counts it once so it can't push another result out of the top five.
+
+[Scoring tests](evals/recall/scoring.test.mjs) · [Worked example in Traditional Chinese](https://fagemx.github.io/cases/edda/#evaluation)
+
 ### One memory, every agent
 
 More and more developers alternate between agents — Claude Code for one task, Codex for a second opinion on the next. Both models are strong; what breaks is the memory. Each tool keeps its own silo, so every switch means re-explaining the project from zero.
